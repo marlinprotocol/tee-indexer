@@ -1,0 +1,18 @@
+services:
+  indexer:
+    image: marlinorg/indexer:j5hs6bxad0x0qrqlr1hpyljhd5xlm6kr
+    init: true
+    command: ["--db-path", "/db/test_db.sqlite", "--range-size", "1000000", "--rpc", "https://arb1.arbitrum.io/rpc", "--contract", "0xda0a57b710768ae17941a9fa33f8b720c8bd9ddd", "--start-block", "0"]
+    volumes:
+      - ./db:/db
+    network_mode: host
+    restart: unless-stopped
+  server:
+    image: marlinorg/indexer:j5hs6bxad0x0qrqlr1hpyljhd5xlm6kr
+    init: true
+    entrypoint: ["/bin/server"]
+    command: ["--db-path", "/db/test_db.sqlite", "--listen-address", "0.0.0.0:8000"]
+    volumes:
+      - ./db:/db
+    network_mode: host
+    restart: unless-stopped

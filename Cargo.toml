@@ -3,4 +3,24 @@ name = "indexer"
 version = "0.1.0"
 edition = "2024"
 
+[[bin]]
+name = "server"
+path = "src/server.rs"
+
 [dependencies]
+alloy = { version = "1", features = ["full"] }
+anyhow = "1.0"
+axum = "0.8.6"
+clap = { version = "4.5.51", features = ["derive"] }
+diesel = { version = "2.3.3", features = ["sqlite"] }
+diesel_migrations = { version = "2.3.0", features = ["sqlite"] }
+libsqlite3-sys = { version = "0.35.0", features = ["bundled"] }
+tokio = { version = "1", features = ["full"] }
+tracing = "0.1.41"
+tracing-subscriber = { version = "0.3.20", features = ["env-filter"] }
+
+[profile.release]
+strip = true
+lto = true
+panic = "abort"
+codegen-units = 1
